@@ -15,15 +15,32 @@ vim.opt.softtabstop = 4
 vim.opt.list = false
 vim.opt.cursorline = true
 vim.opt.termguicolors = true
+
+-- Collapse the native command-line row to zero height. noice.nvim (set up in
+-- lua/plugins/noice.lua) intercepts cmdline/message rendering, and a lualine
+-- component displays the live command text inside the statusline instead, so
+-- this row is no longer needed to show ":", "/", or command output.
+vim.opt.cmdheight = 0
 -- Load the habamax colorscheme first
-vim.cmd("colorscheme gruvbox")
+vim.cmd("colorscheme gruvbox-material")
+
+-- Force every .S file to use the generic 'asm' filetype, so the syntax
+-- file in after/syntax/asm.vim is the one Neovim loads for it.
+-- BufRead fires when opening an existing file, BufNewFile when creating
+-- a new one. 'vim.bo.filetype' sets the filetype of the current buffer.
+vim.api.nvim_create_autocmd({ "BufRead", "BufNewFile" }, {
+  pattern = "*.S",
+  callback = function()
+    vim.bo.filetype = "asm"
+  end,
+})
 
 -- Defer the highlight overrides to ensure they apply AFTER the colorscheme loads
 -- vim.defer_fn schedules a function to run after a delay (0ms = next event loop)
 -- This ensures our custom highlights are applied AFTER habamax sets its defaults
 vim.defer_fn(function()
   -- Set Normal background to black
-  --vim.cmd([[hi Normal guibg=#000000]])
+  --  vim.cmd([[hi Normal guibg=#000000]])
 
   -- Set StatusLine background to black (this is what you need!)
   vim.cmd([[hi StatusLine guifg=#EEEEEE guibg=#000000]])
