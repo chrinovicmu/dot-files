@@ -25,6 +25,15 @@ return {
       -- Matches your old transparent_mode = false
       vim.g.gruvbox_material_transparent_background = 0
 
+      vim.g.gruvbox_material_colors_override = {
+        bg_dim = { "#000000", "232" }, -- inactive windows, sidebars
+        bg0 = { "#000000", "232" }, -- main editor background (Normal)
+        bg1 = { "#0c0c0c", "233" }, -- cursorline, statusline base
+        bg2 = { "#0c0c0c", "233" }, -- same role family as bg1 in this palette
+        bg3 = { "#181818", "234" }, -- popup menus, subtle surfaces
+        bg4 = { "#181818", "234" }, -- same role family as bg3
+        bg5 = { "#262626", "235" }, -- visual selection, strongest bg step
+      }
       vim.o.background = "dark"
       vim.cmd.colorscheme("gruvbox-material")
     end,

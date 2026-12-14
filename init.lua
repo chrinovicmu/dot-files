@@ -22,7 +22,7 @@ vim.opt.termguicolors = true
 -- this row is no longer needed to show ":", "/", or command output.
 vim.opt.cmdheight = 0
 -- Load the habamax colorscheme first
-vim.cmd("colorscheme gruvbox-material")
+vim.cmd("colorscheme habamax.nvim")
 
 -- Force every .S file to use the generic 'asm' filetype, so the syntax
 -- file in after/syntax/asm.vim is the one Neovim loads for it.
@@ -34,13 +34,26 @@ vim.api.nvim_create_autocmd({ "BufRead", "BufNewFile" }, {
     vim.bo.filetype = "asm"
   end,
 })
+vim.g.filetype_v = "verilog"
 
+-- Neovim already maps '.sv' and '.svh' to 'systemverilog', so they need no
+-- override. The explicit registration below only makes that visible in your
+-- config and protects against a plugin claiming those extensions.
+-- vim.filetype.add() extends the built-in table; entries here take
+-- precedence over the defaults.
+vim.filetype.add({
+  extension = {
+    sv = "systemverilog",
+    svh = "systemverilog",
+  },
+})
+require("config.indent_style") -- loads the commands and the autocmd
 -- Defer the highlight overrides to ensure they apply AFTER the colorscheme loads
 -- vim.defer_fn schedules a function to run after a delay (0ms = next event loop)
 -- This ensures our custom highlights are applied AFTER habamax sets its defaults
 vim.defer_fn(function()
   -- Set Normal background to black
-  --  vim.cmd([[hi Normal guibg=#000000]])
+  vim.cmd([[hi Normal guibg=#000000]])
 
   -- Set StatusLine background to black (this is what you need!)
   vim.cmd([[hi StatusLine guifg=#EEEEEE guibg=#000000]])
